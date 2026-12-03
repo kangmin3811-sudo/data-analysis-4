@@ -29,6 +29,16 @@
 | 🟥 `01` | [데이터 분석이란](./01_데이터분석이란.py) | `csv` `os` · 왜 배우는가부터 |
 | 🟥 `02` | [Numpy 배열과 묶음계산](./02_Numpy_배열과_묶음계산.py) | `ndarray` · 벡터 연산 |
 | 🟥 `03` | [Numpy 센서데이터와 이상탐지](./03_Numpy_센서데이터와_이상탐지.py) | 센서 시계열 · 이상 탐지 |
+| 🟥 `04` | [Pandas 입문과 데이터 탐색](./04_Pandas_입문과_데이터탐색.py) | `read_csv` `head` `info` `describe` |
+| 🟥 `05` | [선택 · 필터 · 정렬 · 병합](./05_Pandas_선택_필터_정렬_병합.py) | `loc` `iloc` `merge` `concat` |
+| 🟥 `06` | [빈도 · 그룹집계 · 상관](./06_Pandas_빈도_그룹집계_상관.py) | `groupby` `agg` `pivot_table` `corr` |
+| 🟥 `07` | [결측치 확인 · 제거 · 대체](./07_Pandas_결측치_확인_제거_대체.py) | `isna` `dropna` `fillna` |
+| 🟥 `08` | [이상치 IQR · 중복](./08_Pandas_이상치_IQR_중복.py) | `quantile` `clip` `drop_duplicates` |
+| 🟥 `09` | [Matplotlib 선 그래프와 그래프 완성](./09_Matplotlib_선그래프와_그래프완성.py) | `plot` `title` `legend` `savefig` |
+| 🟥 `10` | [막대 · 히스토그램 · 산점도 · subplot](./10_Matplotlib_막대_히스토그램_산점도_리포트.py) | `bar` `hist` `scatter` `subplot` |
+| 🟥 `11` | [Seaborn 분포와 범주 시각화](./11_Seaborn_분포와_범주_시각화.py) | `histplot` `boxplot` `countplot` |
+| 🟥 `12` | [Seaborn 관계 분석과 리포트](./12_Seaborn_관계분석과_시각화리포트.py) | `scatterplot` `heatmap` `subplots` |
+| 🟥 `13` | [제조 데이터 분석 종합 실습](./13_제조데이터_분석_종합실습.py) | SECOM · AI4I 7단계 워크플로우 |
 | ⬛ `+` | [파이썬 완전정복 심화편](./파이썬_완전정복_심화편) | 객체지향 프로그래밍 |
 | ⬛ `+` | [실습](./실습) | 일자별 실습 제출 |
 
@@ -71,10 +81,11 @@ data-analysis-4/
 ## `> RUN`
 
 ```bash
-pip install numpy
+pip install numpy pandas matplotlib seaborn
 python 03_Numpy_센서데이터와_이상탐지.py
 ```
 
+> 09~13번은 기본적으로 그래프를 `outputs/`에 PNG로 저장한다. 창으로 보려면 `viz_data.py`의 `SHOW = True`.
 > 각 스크립트는 실행 위치와 상관없이 `data/` 폴더를 알아서 찾아간다.
 
 <br/>
