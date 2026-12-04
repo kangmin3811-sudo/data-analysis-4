@@ -38,7 +38,8 @@ df = pd.read_csv(dp("12_metro_compressor.csv"), encoding="utf-8-sig")   # 공기
 
 print("\n[실습 1]")
 # 여기에 작성
-
+semi=pd.read_csv(dp("12_metro_compressor_semicolon.csv"),encoding="utf-8-sig")
+print(semi.shape)
 
 # =====================================================================
 # 실습 2 - 빈 칸이 있는 열 찾기
@@ -55,7 +56,7 @@ print("\n[실습 1]")
 
 print("\n[실습 2]")
 # 여기에 작성
-
+pd.isna(pd)
 
 # =====================================================================
 # 실습 3 - 필요한 열만 보기

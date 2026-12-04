@@ -11,8 +11,11 @@ import os
 def dp(name):
     """실행 위치와 상관없이 data 폴더의 파일을 찾아 줍니다"""
     here = os.path.dirname(os.path.abspath(__file__))
-    for c in (os.path.join("data", name), os.path.join(here, "data", name),
-              os.path.join(here, "..", "data", name)):
+    for c in (
+        os.path.join("data", name),
+        os.path.join(here, "data", name),
+        os.path.join(here, "..", "data", name),
+    ):
         if os.path.exists(c):
             return c
     return os.path.join("data", name)
@@ -20,9 +23,19 @@ def dp(name):
 
 import numpy as np
 
-cool = np.genfromtxt(dp("11_hydraulic_cooler_20_261105_2.csv"), delimiter=",", skip_header=1, encoding="utf-8-sig")
+cool = np.genfromtxt(
+    dp("11_hydraulic_cooler_20_261105_2.csv"),
+    delimiter=",",
+    skip_header=1,
+    encoding="utf-8-sig",
+)
 # 열: 0 cycle, 1 oil_temperature, 2 vibration, 3 cooling_efficiency, 4 cooling_power, 5 status
-die = np.loadtxt(dp("11_diecasting_series_20_261105_1.csv"), delimiter=",", skiprows=1, encoding="utf-8-sig")
+die = np.loadtxt(
+    dp("11_diecasting_series_20_261105_1.csv"),
+    delimiter=",",
+    skiprows=1,
+    encoding="utf-8-sig",
+)
 # 열: 0 시점, 1 사이클타임, 2 실린더압력, 3 주조압력, 4 형체력
 
 # =====================================================================
@@ -37,7 +50,12 @@ die = np.loadtxt(dp("11_diecasting_series_20_261105_1.csv"), delimiter=",", skip
 
 print("\n[실습 1]")
 # 여기에 작성
-cool=np.genfromtxt(dp("11_hydraulic_cooler_20_261105_2.csv"),encoding="utf-8-sig",delimiter=",",skip_header=1)
+cool = np.genfromtxt(
+    dp("11_hydraulic_cooler_20_261105_2.csv"),
+    encoding="utf-8-sig",
+    delimiter=",",
+    skip_header=1,
+)
 print(np.isnan(cool).sum())
 print(sum(np.isnan(cool)))
 
@@ -52,8 +70,8 @@ print(sum(np.isnan(cool)))
 
 print("\n[실습 2]")
 # 여기에 작성
-vib=cool[:,2]
-print(vib.mean(),round(np.nanmean(vib),3),len(vib[~(np.isnan(vib))]))
+vib = cool[:, 2]
+print(vib.mean(), round(np.nanmean(vib), 3), len(vib[~(np.isnan(vib))]))
 
 # =====================================================================
 # 실습 3 - Z-score
@@ -66,11 +84,16 @@ print(vib.mean(),round(np.nanmean(vib),3),len(vib[~(np.isnan(vib))]))
 
 print("\n[실습 3]")
 # 여기에 작성
-die=np.genfromtxt(dp("11_diecasting_series_20_261105_1.csv"),encoding="utf-8-sig",delimiter=",",skip_header=1)
-cyc=die[:,1]
-z=abs((cyc-cyc.mean())/cyc.std())
-high_z=die[z>3][0]
-print(high_z[0],high_z[1])
+die = np.genfromtxt(
+    dp("11_diecasting_series_20_261105_1.csv"),
+    encoding="utf-8-sig",
+    delimiter=",",
+    skip_header=1,
+)
+cyc = die[:, 1]
+z = abs((cyc - cyc.mean()) / cyc.std())
+high_z = die[z > 3][0]
+print(high_z[0], high_z[1])
 
 
 # =====================================================================
@@ -98,7 +121,13 @@ print("\n[실습 4]")
 
 print("\n[실습 5]")
 # 여기에 작성
-
+time = die[:, 0]
+cyl = die[:, 2]
+diff = np.diff(cyl)
+print(
+    time[diff.argmax()] + 1,
+    diff[abs(diff).argmax()])
+  # 가장 큰 걸 가져와라
 
 # =====================================================================
 # 정답 (줄 앞의 '# '을 지우면 실행됩니다)
